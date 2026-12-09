@@ -23,25 +23,31 @@ from src.schedule import EASTERN
 logger = logging.getLogger(__name__)
 
 OFFER_COLUMNS = ["home_team", "away_team", "kickoff", "book", "line", "under_price", "over_price"]
+SPREAD_COLUMNS = ["home_team", "away_team", "kickoff", "book", "team", "spread", "price"]
 
 
-def fetch_offers(api_key: str | None = None) -> pd.DataFrame:
-    """Current total and prices at every book, one row per (game, book).
+def empty_odds() -> tuple[pd.DataFrame, pd.DataFrame]:
+    return pd.DataFrame(columns=OFFER_COLUMNS), pd.DataFrame(columns=SPREAD_COLUMNS)
 
-    Returns an empty frame — never raises — when there is no key or the request
-    fails, so the caller can fall back to the line in the schedule file.
+
+def fetch_odds(api_key: str | None = None) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """Current totals and spreads at every book: `(totals, spreads)`.
+
+    Both markets come from one request (it costs two credits of quota). Returns
+    empty frames — never raises — when there is no key or the request fails, so
+    the caller can fall back to the lines in the schedule file.
     """
     if api_key is None:
         load_dotenv()
         api_key = os.getenv("API_KEY_TOTALS")
     if not api_key:
         logger.warning("No API_KEY_TOTALS in .env; falling back to the lines in the schedule file.")
-        return pd.DataFrame(columns=OFFER_COLUMNS)
+        return empty_odds()
 
     try:
         response = requests.get(
             ODDS_URL,
-            params={"apiKey": api_key.strip(), "regions": "us", "markets": "totals",
+            params={"apiKey": api_key.strip(), "regions": "us", "markets": "totals,spreads",
                     "oddsFormat": "american"},
             timeout=API_TIMEOUT_SECONDS,
         )
@@ -50,15 +56,53 @@ def fetch_offers(api_key: str | None = None) -> pd.DataFrame:
         # Never log the exception text: the request URL in it contains the key.
         logger.error("Odds API request failed (%s); falling back to the schedule file.",
                      type(exc).__name__)
-        return pd.DataFrame(columns=OFFER_COLUMNS)
+        return empty_odds()
 
     remaining = response.headers.get("x-requests-remaining")
-    offers = parse_offers(response.json())
-    logger.info("Odds API: %d offers across %d games from %d books%s.",
-                len(offers), offers[["home_team", "away_team"]].drop_duplicates().shape[0],
+    payload = response.json()
+    offers, spreads = parse_offers(payload), parse_spreads(payload)
+    logger.info("Odds API: %d total and %d spread offers across %d games from %d books%s.",
+                len(offers), len(spreads),
+                offers[["home_team", "away_team"]].drop_duplicates().shape[0],
                 offers["book"].nunique(),
                 f" ({remaining} requests left this month)" if remaining else "")
-    return offers
+    return offers, spreads
+
+
+def parse_spreads(payload: list[dict]) -> pd.DataFrame:
+    """Point spreads, one row per (game, book, team). Negative spread = favourite."""
+    rows = []
+    for game in payload:
+        home = TEAM_ABBREV.get(game.get("home_team"))
+        away = TEAM_ABBREV.get(game.get("away_team"))
+        if not home or not away:
+            continue
+        names = {game["home_team"]: home, game["away_team"]: away}
+        for book in game.get("bookmakers", []):
+            market = next((m for m in book.get("markets", []) if m.get("key") == "spreads"), None)
+            for outcome in (market or {}).get("outcomes", []):
+                if outcome.get("name") not in names or outcome.get("point") is None:
+                    continue
+                rows.append({
+                    "home_team": home, "away_team": away,
+                    "kickoff": pd.Timestamp(game["commence_time"]).tz_convert("UTC"),
+                    "book": book["key"], "team": names[outcome["name"]],
+                    "spread": float(outcome["point"]),
+                    "price": float(outcome.get("price", STANDARD_ODDS)),
+                })
+    return pd.DataFrame(rows, columns=SPREAD_COLUMNS)
+
+
+def spreads_from_schedule(upcoming: pd.DataFrame) -> pd.DataFrame:
+    """Fallback spreads: the line nflverse lists (positive spread_line = home favoured)."""
+    listed = upcoming[upcoming["spread_line"].notna()]
+    rows = []
+    for game in listed.itertuples(index=False):
+        for team, spread in ((game.home_team, -game.spread_line), (game.away_team, game.spread_line)):
+            rows.append({"home_team": game.home_team, "away_team": game.away_team,
+                         "kickoff": game.kickoff, "book": "nflverse", "team": team,
+                         "spread": float(spread), "price": float(STANDARD_ODDS)})
+    return pd.DataFrame(rows, columns=SPREAD_COLUMNS)
 
 
 def parse_offers(payload: list[dict]) -> pd.DataFrame:
@@ -92,7 +136,12 @@ def parse_offers(payload: list[dict]) -> pd.DataFrame:
 
 
 def offers_from_schedule(upcoming: pd.DataFrame) -> pd.DataFrame:
-    """Fallback offers: the total nflverse lists for games that have one posted."""
+    """Fallback offers: the total nflverse lists for games that have one posted.
+
+    Priced at STANDARD_ODDS, not the schedule file's own prices: those are a
+    consensus snapshot, often softer than any book you can bet, and a few cents
+    of price is enough to turn a calm game into a false bet.
+    """
     listed = upcoming[upcoming["total_line"].notna()]
     return pd.DataFrame({
         "home_team": listed["home_team"].to_numpy(),
@@ -100,10 +149,8 @@ def offers_from_schedule(upcoming: pd.DataFrame) -> pd.DataFrame:
         "kickoff": listed["kickoff"].to_numpy(),
         "book": "nflverse",
         "line": listed["total_line"].to_numpy(dtype=float),
-        "under_price": pd.to_numeric(listed.get("under_odds"), errors="coerce")
-                         .fillna(STANDARD_ODDS).to_numpy(),
-        "over_price": pd.to_numeric(listed.get("over_odds"), errors="coerce")
-                        .fillna(STANDARD_ODDS).to_numpy(),
+        "under_price": float(STANDARD_ODDS),
+        "over_price": float(STANDARD_ODDS),
     }, columns=OFFER_COLUMNS)
 
 

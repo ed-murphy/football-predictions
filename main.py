@@ -18,10 +18,13 @@ from datetime import datetime
 
 import pandas as pd
 
-from config import BACKTEST_PATH, GAMES_PATH, MIN_EV, SLATE_PATH, STANDARD_ODDS
-from src import backtest, ledger
+from config import (
+    BACKTEST_PATH, GAMES_PATH, MIN_EV, SLATE_PATH, SPREAD_HISTORY_PATH, STANDARD_ODDS, TEASER_BOARD_PATH,
+    TEASER_PRICE,
+)
+from src import backtest, ledger, teasers
 from src.model import fit_wind_model
-from src.odds import OFFER_COLUMNS, append_line_history, fetch_offers
+from src.odds import append_line_history, empty_odds, fetch_odds
 from src.schedule import completed_games, download_games, load_games
 from src.slate import build_slate
 
@@ -56,8 +59,9 @@ def weekly_run(download: bool = True, use_odds_api: bool = True) -> None:
     logger.info("Bets are flagged at %.1f mph expected kickoff wind or more (EV >= %.0f%% at %d).\n",
                 model.wind_needed(min_ev=MIN_EV), MIN_EV * 100, STANDARD_ODDS)
 
-    offers = fetch_offers() if use_odds_api else pd.DataFrame(columns=OFFER_COLUMNS)
+    offers, spreads = fetch_odds() if use_odds_api else empty_odds()
     append_line_history(offers, now)
+    append_line_history(spreads, now, SPREAD_HISTORY_PATH)
 
     slate = build_slate(games, model, offers, now)
     os.makedirs(os.path.dirname(SLATE_PATH), exist_ok=True)
@@ -67,6 +71,37 @@ def weekly_run(download: bool = True, use_odds_api: bool = True) -> None:
     bets = ledger.grade(ledger.add_new_bets(ledger.load_ledger(), slate, now), games)
     ledger.save_ledger(bets)
     logger.info("\n%s", ledger.describe(bets))
+
+    board = teasers.build_board(games, spreads, offers, now)
+    board.to_csv(TEASER_BOARD_PATH, index=False)
+    print_teasers(board, teasers.leg_win_rate(teasers.historical_legs(games)))
+    legs = teasers.grade_log(teasers.log_new_legs(teasers.load_log(), board, now), games)
+    teasers.save_log(legs)
+    logger.info("%s", teasers.describe_log(legs))
+
+
+def print_teasers(board: pd.DataFrame, leg_rate: float) -> None:
+    logger.info("\n6-POINT TEASER LEGS (crossing 3 and 7, total under 49):")
+    if board.empty:
+        logger.info("None on this slate.")
+        return
+    logger.info("%s", board[["kickoff_et", "team", "opponent", "book", "spread", "teased_spread",
+                             "market_total", "status"]].to_string(index=False))
+    ready = list(board[board["status"] == "LEG"].itertuples())
+    edge = teasers.ticket_ev(leg_rate)
+    logger.info(
+        "Historical leg win rate %.1f%%: a 2-team ticket at %d is worth %+.1f%% per unit "
+        "(break-even %.1f%% a leg). %d leg(s) ready to bet%s.",
+        leg_rate * 100, TEASER_PRICE, edge * 100,
+        teasers.break_even_leg_rate() * 100, len(ready),
+        "" if len(ready) >= 2 else "; a ticket needs two")
+    if edge <= 0:
+        logger.info("No teaser bet: at %d the price takes the whole edge. Look for a book "
+                    "charging -130 or better and set TEASER_PRICE to it.", TEASER_PRICE)
+        return
+    for first, second in zip(ready[0::2], ready[1::2]):
+        logger.info(">> TEASER: %s %+.1f  +  %s %+.1f  (6 points, %d)", first.team,
+                    first.teased_spread, second.team, second.teased_spread, TEASER_PRICE)
 
 
 def print_slate(slate: pd.DataFrame) -> None:
@@ -100,7 +135,9 @@ def run_backtest() -> None:
     seasons = backtest.report(games)
     os.makedirs(os.path.dirname(BACKTEST_PATH), exist_ok=True)
     seasons.to_csv(BACKTEST_PATH, index=False)
-    logger.info("\nBy-season table written to %s.", BACKTEST_PATH)
+    teaser_path = BACKTEST_PATH.replace(".csv", "_teasers.csv")
+    teasers.report(games).to_csv(teaser_path, index=False)
+    logger.info("\nBy-season tables written to %s and %s.", BACKTEST_PATH, teaser_path)
 
 
 def show_record() -> None:
@@ -111,6 +148,9 @@ def show_record() -> None:
                           "expected_wind", "closing_line", "clv_points", "actual_total",
                           "result", "profit_units"]].to_string(index=False, na_rep="-"))
     logger.info("\n%s", ledger.describe(bets))
+    legs = teasers.grade_log(teasers.load_log(), load_games())
+    teasers.save_log(legs)
+    logger.info("%s", teasers.describe_log(legs))
 
 
 def main(argv: list[str] | None = None) -> int:

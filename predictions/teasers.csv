@@ -1,0 +1,5 @@
+game_id,flagged_at,kickoff_et,team,opponent,book,spread,teased_spread,market_total,result
+2026_12_PHI_DAL,2026-11-26 05:00 UTC,Thu 2026-11-26 16:30,DAL,PHI,draftkings,-8.5,-2.5,48.0,loss
+2026_12_SEA_SF,2026-11-29 17:48 UTC,Sun 2026-11-29 16:25,SF,SEA,draftkings,1.5,7.5,40.5,win
+2026_13_BUF_NE,2026-12-04 23:59 UTC,Sun 2026-12-06 16:25,BUF,NE,draftkings,-8.5,-2.5,44.0,pending
+2026_13_HOU_PIT,2026-12-04 23:59 UTC,Sun 2026-12-06 20:20,PIT,HOU,draftkings,1.5,7.5,37.0,pending

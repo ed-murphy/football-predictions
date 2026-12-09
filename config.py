@@ -41,6 +41,19 @@ MY_BOOKS = ["draftkings"]
 
 SLATE_DAYS = 8          # how far ahead the weekly board looks
 
+# ── Teasers ───────────────────────────────────────────────────────────────────
+# A 6-point teaser leg qualifies when, at a book you can use, the team is a
+# 1.5-2.5 point underdog or a 7.5-8.5 point favourite (so the 6 points carry it
+# through both 3 and 7), and the game total is under 49. See docs/model.md.
+TEASER_POINTS     = 6
+TEASER_DOG_RANGE  = (1.5, 2.5)     # bet spread, as + points
+TEASER_FAV_RANGE  = (-8.5, -7.5)
+TEASER_MAX_TOTAL  = 48.5
+TEASER_PRICE      = -135           # your book's price for a 2-team 6-point teaser (DraftKings, Dec 2026)
+TEASERS_PATH      = "predictions/teasers.csv"        # log of every qualifying leg
+TEASER_BOARD_PATH = "predictions/teaser_board.csv"   # this week's legs
+SPREAD_HISTORY_PATH = "data/spread_history.csv"
+
 # ── Forecast → expected kickoff wind ──────────────────────────────────────────
 # The model is fitted on the wind recorded in the official gamebook at kickoff.
 # A forecast is a noisy, slightly biased estimate of that number, so it is

@@ -15,8 +15,9 @@ import streamlit as st
 
 from config import (
     BACKTEST_PATH, BET_WINDOW_DAYS, BETS_PATH, MIN_EV, MY_BOOKS, SLATE_PATH, STANDARD_ODDS,
+    TEASER_BOARD_PATH, TEASER_PRICE, TEASERS_PATH,
 )
-from src import ledger
+from src import ledger, teasers
 from src.model import break_even
 
 st.set_page_config(page_title="NFL windy unders", page_icon="🏈", layout="wide")
@@ -87,6 +88,19 @@ st.dataframe(
             format="%+.1f%%", help="Expected profit per unit staked at the quoted price."),
     },
 )
+
+# ── Teasers ───────────────────────────────────────────────────────────────────
+st.subheader("6-point teaser legs")
+st.caption(f"Teams that a 6-point tease carries through both 3 and 7, in games with a total "
+           f"under 49. Pair any two marked LEG into a 2-team teaser at {TEASER_PRICE} or better.")
+teaser_board = read_csv(TEASER_BOARD_PATH)
+if teaser_board.empty:
+    st.caption("No qualifying legs on this slate.")
+else:
+    st.dataframe(teaser_board[["kickoff_et", "team", "opponent", "book", "spread",
+                               "teased_spread", "market_total", "status"]],
+                 hide_index=True, width="stretch")
+st.caption(teasers.describe_log(teasers.load_log(TEASERS_PATH)))
 
 # ── Track record ──────────────────────────────────────────────────────────────
 st.subheader("Track record")

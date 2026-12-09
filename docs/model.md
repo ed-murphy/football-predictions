@@ -244,6 +244,57 @@ The model is also calibrated: across all 4,696 backtest games, those it rated
 52–54% to go under did so 56.0% of the time, 54–56% did 53.4%, and above 56% did
 60.8%.
 
+## 7b. The second edge: 6-point teasers through 3 and 7
+
+`src/teasers.py`; included in `python main.py backtest`.
+
+A 6-point teaser moves every spread on the ticket 6 points in your favour, and
+all legs must cover. Books charge the same for any 6 points, but NFL margins pile
+up on 3 and 7, so the six points between them are worth far more than average.
+The qualifying legs: underdogs of +1.5 to +2.5 (teased to +7.5 to +8.5) and
+favourites of −7.5 to −8.5 (teased to −1.5 to −2.5).
+
+**This rule was not found by searching this data.** It was published in 2001
+(Stanford Wong, *Sharp Sports Betting*), so 2002–2026 is a clean out-of-sample
+test. Every other 6-point leg won 68.5% of the time over the same years; the
+qualifying legs won 76.8%.
+
+One filter is added, and it passes the split-sample rule: **game total under 49.**
+
+| Leg win rate | 1999–2013 | 2014–2026 |
+|---|---|---|
+| Total under 49 | 74.0% (538) | 77.0% (686) |
+| Total 49 or more | 67.3% (52) | 70.3% (165) |
+
+Splits that did **not** pass, and are not used: underdogs vs favourites (dogs are
+better since 2014, not before), and home favourites (73.1% then 71.6% — weak in
+both eras but not clearly different from the rest).
+
+Backtest, 2002–2026, legs judged at the closing spread and paired in kickoff order
+each week into 2-team tickets at −120:
+
+| | |
+|---|---|
+| Legs | 1,073, won 76.8% ± 1.3% |
+| Tickets | 429, +29.7 units (+6.9% a ticket) |
+| Winning seasons | 17 of 25; worst −3.3 units (2024) |
+
+Expected value per 2-team ticket at the long-run leg rate is +8.1% at −120 and
++4.3% at −130. The weekly board prices tickets with the full 1999–2026 leg rate
+(75.7%), which is lower and gives +4.9% at −120 — deliberately conservative.
+
+Limits specific to teasers:
+
+- **Price is everything.** Break-even per leg is 73.9% at −120, 75.2% at −130.
+  Reported prices in recent seasons: DraftKings −120, Caesars and Hard Rock −125,
+  BetMGM −130, FanDuel −134 ([Action Network](https://www.actionnetwork.com/education/which-sportsbooks-have-the-best-nfl-teaser-prices)).
+  Check your book; do not bet these above −130.
+- **Closing spread vs your spread.** Legs are selected at the close in the
+  backtest. A +2.5 that later closes +3 (no longer crossing 3) is a weaker leg
+  than the backtest assumes, which is why legs are only flagged within three days
+  of kickoff.
+- **Account limits.** Some books restrict customers who bet only these teasers.
+
 ## 8. Where this could be wrong
 
 - **The last three seasons lost** (33–37, −7.0 units). For 70 bets at a true 55%

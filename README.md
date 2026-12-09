@@ -1,15 +1,45 @@
-# NFL Windy Unders
+# NFL Windy Unders and Key-Number Teasers
 
-A small betting model for NFL totals. It bets one thing: **the under, in open-air
-games where a strong wind is forecast.**
+A small NFL betting model with two edges, each tested against 25+ seasons of
+closing lines:
 
-Sportsbooks lower the total when it is going to be windy, but not by enough. That
-is the only place, out of about 120 signals tested across 27 seasons, where the
-closing line could be shown to be wrong.
+1. **6-point teasers through 3 and 7.** Pair underdogs of 1.5–2.5 points and
+   favourites of 7.5–8.5 points, in games with a total under 49, into 2-team
+   teasers. Books price every teased point the same, but these six points carry a
+   team through both of the most common final margins.
+2. **Windy unders.** Bet the under in open-air games where a strong wind is
+   forecast. Sportsbooks lower the total for wind, but not by enough.
+
+Out of about 120 signals tested, these were the only places the closing line
+could be shown to be wrong.
 
 ---
 
-## The result in one table
+## Edge 1: teasers
+
+| 2002–2026 (all out of sample) | |
+|---|---|
+| Qualifying legs | 1,073 (about 40 a season) |
+| Leg win rate | **76.8% ± 1.3%** (77.0% since 2014) |
+| Break-even per leg | 73.9% at −120 · 75.2% at −130 |
+| 2-team tickets, paired in kickoff order each week | 429, **+29.7 units at −120 (+6.9% a ticket)** |
+| Winning seasons | 17 of 25 |
+
+The rule was published by Stanford Wong in 2001, so every season since is an
+honest out-of-sample test, and it has not faded. **The edge depends entirely on
+price.** At −120 for a 2-team 6-point teaser the edge is roughly +5–8% a ticket;
+at −130 it is +1–4%; at −135 (DraftKings' price as of December 2026) break-even
+is 75.8% a leg, level with the long-run leg rate, so there is no reliable edge.
+The weekly run only suggests a ticket when the price leaves a positive edge. Set `TEASER_PRICE` in `config.py` to what your
+book actually charges and the board's EV figure updates.
+
+Caveats: the backtest judges legs at the closing spread, so a line that moves
+through 3 or 7 before kickoff changes what qualifies; and some books limit
+accounts that only bet these teasers.
+
+---
+
+## Edge 2: windy unders
 
 Walk-forward backtest, 2008–2026. Each season is bet by a model fitted only on
 earlier seasons; bets are graded against the closing total at −110.
@@ -85,11 +115,20 @@ flagged within three days of kickoff, when forecasts are reliable.
 
 | Command | What it does |
 |---|---|
-| `python main.py` | weekly run |
+| `python main.py` | weekly run: wind bets and teaser legs |
 | `python main.py backtest` | full walk-forward report |
 | `python main.py record` | every bet flagged so far, graded |
 | `streamlit run app.py` | the same board and record in a browser |
 | `python main.py --no-odds-api` | weekly run without spending Odds API quota |
+
+### Teaser legs
+
+After the wind board, the run lists every team whose spread at your book
+qualifies for a teaser. Legs marked `LEG` are inside the three-day window; pair
+any two into a 2-team, 6-point teaser. `watch` means the leg qualifies today but
+the line has days to move through 3 or 7. Each `LEG` is recorded once in
+`predictions/teasers.csv` and graded after the game, so the leg win rate can be
+checked against the 73.9% break-even.
 
 ### Reading the board
 
@@ -167,6 +206,8 @@ Everything tunable is in [`config.py`](config.py).
 | `KELLY_FRACTION` | `0.25` | share of full Kelly staked |
 | `MAX_STAKE_PCT` | `2.0` | cap on any one stake, % of bankroll |
 | `FORECAST_CALIBRATION` | measured | forecast → expected wind, by days out |
+| `TEASER_PRICE` | `-120` | what your book charges for a 2-team 6-point teaser |
+| `TEASER_MAX_TOTAL` | `48.5` | highest game total a teaser leg may come from |
 
 ---
 
@@ -186,6 +227,7 @@ src/
   weather.py            wind forecasts, translated to expected kickoff wind
   slate.py              builds the weekly board and decides what is a bet
   ledger.py             the permanent bet log: results and closing-line value
+  teasers.py            key-number teasers: the rule, backtest, weekly legs and their log
   constants.py          team codes and stadium coordinates
 
 research/               scripts that reproduce the evidence (not used by the weekly run)
@@ -196,7 +238,8 @@ research/               scripts that reproduce the evidence (not used by the wee
 
 tests/                  pytest suite
 docs/model.md           methodology, evidence, and what was rejected
-predictions/            slate.csv (this week), bets.csv (the log), backtest.csv
+predictions/            slate.csv and teaser_board.csv (this week), bets.csv and teasers.csv
+                        (the logs), backtest.csv and backtest_teasers.csv
 ```
 
 ## Testing a new idea

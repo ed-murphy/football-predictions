@@ -98,7 +98,8 @@ def test_line_history_appends_rather_than_overwrites(tmp_path):
 def test_missing_api_key_falls_back_quietly(monkeypatch):
     monkeypatch.delenv("API_KEY_TOTALS", raising=False)
     monkeypatch.setattr(odds, "load_dotenv", lambda: None)
-    assert odds.fetch_offers().empty
+    totals, spreads = odds.fetch_odds()
+    assert totals.empty and spreads.empty
 
 
 # ── Forecast translation ──────────────────────────────────────────────────────
@@ -171,6 +172,14 @@ def test_a_windy_game_outside_the_window_is_watched_not_bet():
 def test_games_missing_from_the_odds_feed_use_the_schedule_line():
     game = _slate(mph=40.0).loc["2026_11_NE_CHI"]
     assert game["book"] == "nflverse" and game["line"] == 44.5
+
+
+def test_schedule_fallback_is_priced_at_standard_odds_not_the_files_soft_price():
+    # A -103 under in the schedule file is not a price you can bet; trusting it once
+    # turned a 10 mph game into a false bet.
+    soft = _schedule().assign(under_odds=-103.0, over_odds=-117.0)
+    upcoming = upcoming_games(soft, NOW, days=8)
+    assert set(odds.offers_from_schedule(upcoming)["under_price"]) == {-110.0}
 
 
 def test_only_your_books_are_quoted_but_every_book_sets_the_market():

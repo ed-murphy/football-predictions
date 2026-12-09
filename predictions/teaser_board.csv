@@ -1,0 +1,7 @@
+game_id,kickoff_et,days_out,team,opponent,book,spread,teased_spread,market_total,status
+2026_13_BUF_NE,Sun 2026-12-06 16:25,1,BUF,NE,nflverse,-8.5,-2.5,44.5,LEG
+2026_13_HOU_PIT,Sun 2026-12-06 20:20,1,PIT,HOU,nflverse,2.5,8.5,36.5,LEG
+2026_14_ATL_CLE,Sun 2026-12-13 13:00,8,ATL,CLE,nflverse,1.5,7.5,40.5,"watch: 8 days out, line may move"
+2026_14_KC_CIN,Sun 2026-12-13 13:00,8,CIN,KC,nflverse,1.5,7.5,48.5,"watch: 8 days out, line may move"
+2026_14_TB_BAL,Sun 2026-12-13 13:00,8,TB,BAL,nflverse,1.5,7.5,43.5,"watch: 8 days out, line may move"
+2026_14_HOU_WAS,Sun 2026-12-13 13:00,8,WAS,HOU,nflverse,2.5,8.5,46.5,"watch: 8 days out, line may move"
