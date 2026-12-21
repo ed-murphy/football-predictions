@@ -1,28 +1,18 @@
 game_id,kickoff_et,away_team,home_team,stadium,open_air,days_out,forecast_wind,forecast_gust,expected_wind,market_line,book,line,under_price,p_under,ev,bet,stake_pct,status
-2026_13_CIN_CLE,Sun 2026-12-06 13:00,CIN,CLE,Huntington Bank Field,1,1,10.9,22.4,9.9178,39.5,nflverse,39.5,-103.0,0.5206,0.026,Under,0.67,BET: 10 mph expected at kickoff
-2026_13_DET_ATL,Sun 2026-12-06 13:00,DET,ATL,Mercedes-Benz Stadium,0,1,,,0.0,53.5,nflverse,53.5,-101.0,0.4733,-0.0582,,0.0,roof: wind can't reach the field
-2026_13_GB_NO,Sun 2026-12-06 13:00,GB,NO,Caesars Superdome,0,1,,,0.0,43.5,nflverse,43.5,-102.0,0.4733,-0.0628,,0.0,roof: wind can't reach the field
-2026_13_JAX_CHI,Sun 2026-12-06 13:00,JAX,CHI,Soldier Field,1,1,11.1,20.8,10.0662,42.5,nflverse,42.5,-108.0,0.5213,0.0039,,0.0,not windy enough
-2026_13_LAC_TB,Sun 2026-12-06 13:00,LAC,TB,Raymond James Stadium,1,1,8.7,13.9,8.2854,41.5,nflverse,41.5,-107.0,0.5128,-0.008,,0.0,not windy enough
-2026_13_SF_NYG,Sun 2026-12-06 13:00,SF,NYG,MetLife Stadium,1,1,5.2,15.7,5.6884,47.5,nflverse,47.5,-112.0,0.5004,-0.0528,,0.0,not windy enough
-2026_13_WAS_TEN,Sun 2026-12-06 13:00,WAS,TEN,Nissan Stadium,1,1,10.8,28.2,9.8436,42.5,nflverse,42.5,-112.0,0.5202,-0.0153,,0.0,not windy enough
-2026_13_MIA_DEN,Sun 2026-12-06 16:05,MIA,DEN,Empower Field at Mile High,1,1,2.8,5.6,3.9076,37.5,nflverse,37.5,-118.0,0.4919,-0.0913,,0.0,not windy enough
-2026_13_PHI_ARI,Sun 2026-12-06 16:05,PHI,ARI,State Farm Stadium,0,1,,,0.0,38.5,nflverse,38.5,-113.0,0.4733,-0.1079,,0.0,roof: wind can't reach the field
-2026_13_BUF_NE,Sun 2026-12-06 16:25,BUF,NE,Gillette Stadium,1,1,6.5,11.6,6.6530000000000005,44.5,nflverse,44.5,-114.0,0.505,-0.052,,0.0,not windy enough
-2026_13_CAR_MIN,Sun 2026-12-06 16:25,CAR,MIN,U.S. Bank Stadium,0,1,,,0.0,44.5,nflverse,44.5,-106.0,0.4733,-0.0803,,0.0,roof: wind can't reach the field
-2026_13_HOU_PIT,Sun 2026-12-06 20:20,HOU,PIT,Acrisure Stadium,1,1,15.1,36.5,13.0342,36.5,nflverse,36.5,-104.0,0.5354,0.0502,Under,1.31,BET: 13 mph expected at kickoff
-2026_13_DAL_SEA,Mon 2026-12-07 20:15,DAL,SEA,Lumen Field,1,2,10.3,24.2,9.3012,51.5,nflverse,51.5,-107.0,0.5176,0.0014,,0.0,not windy enough
-2026_14_MIN_NE,Thu 2026-12-10 20:15,MIN,NE,Gillette Stadium,1,5,4.1,9.4,5.5051,38.5,nflverse,38.5,-102.0,0.4995,-0.0108,,0.0,not windy enough
-2026_14_ATL_CLE,Sun 2026-12-13 13:00,ATL,CLE,Huntington Bank Field,1,8,,,,40.5,,,,,,,0.0,no forecast available for this venue yet
-2026_14_CHI_MIA,Sun 2026-12-13 13:00,CHI,MIA,Hard Rock Stadium,1,8,,,,44.5,,,,,,,0.0,no forecast available for this venue yet
-2026_14_DEN_NYJ,Sun 2026-12-13 13:00,DEN,NYJ,MetLife Stadium,1,8,,,,42.5,,,,,,,0.0,no forecast available for this venue yet
-2026_14_HOU_WAS,Sun 2026-12-13 13:00,HOU,WAS,Northwest Stadium,1,8,,,,46.5,,,,,,,0.0,no forecast available for this venue yet
-2026_14_IND_PHI,Sun 2026-12-13 13:00,IND,PHI,Lincoln Financial Field,1,8,,,,42.5,,,,,,,0.0,no forecast available for this venue yet
-2026_14_KC_CIN,Sun 2026-12-13 13:00,KC,CIN,Paycor Stadium,1,8,,,,48.5,,,,,,,0.0,no forecast available for this venue yet
-2026_14_NO_CAR,Sun 2026-12-13 13:00,NO,CAR,Bank of America Stadium,1,8,,,,44.5,,,,,,,0.0,no forecast available for this venue yet
-2026_14_TB_BAL,Sun 2026-12-13 13:00,TB,BAL,M&T Bank Stadium,1,8,,,,43.5,,,,,,,0.0,no forecast available for this venue yet
-2026_14_TEN_DET,Sun 2026-12-13 13:00,TEN,DET,Ford Field,0,8,,,0.0,55.5,nflverse,55.5,-110.0,0.4733,-0.0965,,0.0,roof: wind can't reach the field
-2026_14_LAC_LV,Sun 2026-12-13 16:05,LAC,LV,Allegiant Stadium,0,8,,,0.0,42.5,nflverse,42.5,-101.0,0.4733,-0.0582,,0.0,roof: wind can't reach the field
-2026_14_LA_SF,Sun 2026-12-13 16:25,LA,SF,Levi's Stadium,1,8,,,,46.5,,,,,,,0.0,no forecast available for this venue yet
-2026_14_NYG_SEA,Sun 2026-12-13 16:25,NYG,SEA,Lumen Field,1,8,,,,41.5,,,,,,,0.0,no forecast available for this venue yet
-2026_14_BUF_GB,Sun 2026-12-13 20:20,BUF,GB,Lambeau Field,1,8,,,,46.5,,,,,,,0.0,no forecast available for this venue yet
+2026_15_NE_KC,Mon 2026-12-21 20:15,NE,KC,GEHA Field at Arrowhead Stadium,1,1,20.6,41.4,17.1152,37.5,nflverse,37.5,-110.0,0.555,0.0596,Under,1.64,BET: 17 mph expected at kickoff
+2026_16_HOU_PHI,Thu 2026-12-24 20:15,HOU,PHI,Lincoln Financial Field,1,4,5.8,17.2,6.236000000000001,37.5,nflverse,37.5,-110.0,0.5027,-0.0403,,0.0,not windy enough
+2026_16_GB_CHI,Fri 2026-12-25 13:00,GB,CHI,Soldier Field,1,5,12.7,25.1,10.759699999999999,48.5,nflverse,48.5,-110.0,0.5245,0.0013,,0.0,not windy enough
+2026_16_BUF_DEN,Fri 2026-12-25 16:30,BUF,DEN,Empower Field at Mile High,1,5,5.9,5.1,6.604900000000001,49.5,nflverse,49.5,-110.0,0.5045,-0.0369,,0.0,not windy enough
+2026_16_LA_SEA,Fri 2026-12-25 20:15,LA,SEA,Lumen Field,1,5,4.6,3.1,5.810599999999999,41.5,nflverse,41.5,-110.0,0.5006,-0.0443,,0.0,not windy enough
+2026_16_CIN_IND,Sat 2026-12-26 16:30,CIN,IND,Lucas Oil Stadium,0,6,,,0.0,53.5,nflverse,53.5,-110.0,0.4726,-0.0978,,0.0,roof: wind can't reach the field
+2026_16_WAS_MIN,Sat 2026-12-26 20:00,WAS,MIN,U.S. Bank Stadium,0,6,,,0.0,,,,,,,,0.0,roof: wind can't reach the field
+2026_16_ARI_NO,Sun 2026-12-27 13:00,ARI,NO,Caesars Superdome,0,7,,,0.0,44.5,nflverse,44.5,-110.0,0.4726,-0.0978,,0.0,roof: wind can't reach the field
+2026_16_CAR_PIT,Sun 2026-12-27 13:00,CAR,PIT,Acrisure Stadium,1,7,10.5,16.6,8.7605,43.5,nflverse,43.5,-110.0,0.5149,-0.0171,,0.0,not windy enough
+2026_16_CLE_BAL,Sun 2026-12-27 13:00,CLE,BAL,M&T Bank Stadium,1,7,12.1,15.2,9.3381,40.5,nflverse,40.5,-110.0,0.5177,-0.0117,,0.0,not windy enough
+2026_16_LAC_MIA,Sun 2026-12-27 13:00,LAC,MIA,Hard Rock Stadium,1,7,15.0,15.9,10.385,41.5,nflverse,41.5,-110.0,0.5227,-0.0021,,0.0,not windy enough
+2026_16_NE_NYJ,Sun 2026-12-27 13:00,NE,NYJ,MetLife Stadium,1,7,3.0,3.4,6.053,40.5,nflverse,40.5,-110.0,0.5018,-0.042,,0.0,not windy enough
+2026_16_TB_ATL,Sun 2026-12-27 13:00,TB,ATL,Mercedes-Benz Stadium,0,7,,,0.0,42.5,nflverse,42.5,-110.0,0.4726,-0.0978,,0.0,roof: wind can't reach the field
+2026_16_TEN_LV,Sun 2026-12-27 16:05,TEN,LV,Allegiant Stadium,0,7,,,0.0,51.5,nflverse,51.5,-110.0,0.4726,-0.0978,,0.0,roof: wind can't reach the field
+2026_16_SF_KC,Sun 2026-12-27 16:25,SF,KC,GEHA Field at Arrowhead Stadium,1,7,8.8,17.0,8.146799999999999,48.5,nflverse,48.5,-110.0,0.5119,-0.0227,,0.0,not windy enough
+2026_16_JAX_DAL,Sun 2026-12-27 20:20,JAX,DAL,AT&T Stadium,0,7,,,0.0,53.5,nflverse,53.5,-110.0,0.4726,-0.0978,,0.0,roof: wind can't reach the field
+2026_16_NYG_DET,Mon 2026-12-28 20:15,NYG,DET,Ford Field,0,8,,,0.0,,,,,,,,0.0,roof: wind can't reach the field

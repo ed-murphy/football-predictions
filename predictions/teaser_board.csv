@@ -1,7 +1,7 @@
 game_id,kickoff_et,days_out,team,opponent,book,spread,teased_spread,market_total,status
-2026_13_BUF_NE,Sun 2026-12-06 16:25,1,BUF,NE,nflverse,-8.5,-2.5,44.5,LEG
-2026_13_HOU_PIT,Sun 2026-12-06 20:20,1,PIT,HOU,nflverse,2.5,8.5,36.5,LEG
-2026_14_ATL_CLE,Sun 2026-12-13 13:00,8,ATL,CLE,nflverse,1.5,7.5,40.5,"watch: 8 days out, line may move"
-2026_14_KC_CIN,Sun 2026-12-13 13:00,8,CIN,KC,nflverse,1.5,7.5,48.5,"watch: 8 days out, line may move"
-2026_14_TB_BAL,Sun 2026-12-13 13:00,8,TB,BAL,nflverse,1.5,7.5,43.5,"watch: 8 days out, line may move"
-2026_14_HOU_WAS,Sun 2026-12-13 13:00,8,WAS,HOU,nflverse,2.5,8.5,46.5,"watch: 8 days out, line may move"
+2026_16_HOU_PHI,Thu 2026-12-24 20:15,4,HOU,PHI,nflverse,-8.5,-2.5,37.5,"watch: 4 days out, line may move"
+2026_16_CIN_IND,Sat 2026-12-26 16:30,6,CIN,IND,nflverse,-7.5,-1.5,53.5,skip: total 49 or more
+2026_16_TB_ATL,Sun 2026-12-27 13:00,7,ATL,TB,nflverse,2.5,8.5,42.5,"watch: 7 days out, line may move"
+2026_16_CLE_BAL,Sun 2026-12-27 13:00,7,CLE,BAL,nflverse,1.5,7.5,40.5,"watch: 7 days out, line may move"
+2026_16_CAR_PIT,Sun 2026-12-27 13:00,7,PIT,CAR,nflverse,2.5,8.5,43.5,"watch: 7 days out, line may move"
+2026_16_TEN_LV,Sun 2026-12-27 16:05,7,TEN,LV,nflverse,2.5,8.5,51.5,skip: total 49 or more
